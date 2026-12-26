@@ -1,0 +1,228 @@
+/* Basic reset so padding and borders are included in element widths */
+* {
+  box-sizing: border-box;
+}
+
+/* Page background and readable default typography */
+body {
+  margin: 0;
+  padding: 28px 14px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  background: #e8eef5;
+  color: #17263c;
+}
+
+/* Centered white card container for both the form and the result page */
+.sheet {
+  max-width: 660px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-top: 8px solid #1d4e89;
+  border-radius: 6px;
+  padding: 28px 32px;
+  box-shadow: 0 8px 24px rgba(23, 38, 60, 0.08);
+}
+
+header {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d5deea;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  color: #1d4e89;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  color: #4a5d75;
+}
+
+/* Spacing wrapper for each form field */
+.field {
+  margin-top: 16px;
+}
+
+label,
+legend {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Full-width text inputs, dropdown, and textarea */
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  color: #17263c;
+  background: #ffffff;
+  border: 1px solid #9aabc2;
+  border-radius: 4px;
+  transition: border-color 0.15s ease;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+/* Two-column layout that automatically stacks on narrow mobile screens */
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  column-gap: 16px;
+}
+
+/* Grouped radio buttons and checkboxes */
+fieldset {
+  margin: 16px 0 0;
+  padding: 10px 14px 12px;
+  border: 1px solid #9aabc2;
+  border-radius: 4px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 4px;
+}
+
+.options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* Clear keyboard focus highlight */
+:focus-visible {
+  outline: 3px solid #f2a900;
+  outline-offset: 1px;
+}
+
+/* Character counter under the address textarea */
+.char-count {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #4a5d75;
+  text-align: right;
+}
+
+.char-count.limit {
+  color: #b00020;
+  font-weight: 600;
+}
+
+/* Validation error states */
+.invalid {
+  border-color: #b00020 !important;
+}
+
+.error {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: #b00020;
+}
+
+.error-list {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: #b00020;
+}
+
+.error-list li {
+  margin-top: 6px;
+}
+
+/* Primary button and "Back to form" link styled as a button */
+button,
+.btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 12px 28px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1d4e89;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+button:hover,
+.btn:hover {
+  background: #153b68;
+}
+
+/* Result table on submit.php */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  border: 1px solid #d5deea;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px;
+  border-bottom: 1px solid #d5deea;
+  overflow-wrap: anywhere;
+}
+
+th {
+  width: 34%;
+  background: #f1f5fa;
+  color: #17263c;
+  font-weight: 600;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 520px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  .sheet {
+    padding: 20px 18px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  button,
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  th,
+  td {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+  }
+
+  th {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+}

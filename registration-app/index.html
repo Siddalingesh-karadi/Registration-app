@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <h1>Student Registration</h1>
+      <p class="subtitle">Please fill in all fields to complete your registration.</p>
+    </header>
+
+    <!-- novalidate disables default browser popups so our jQuery messages show under each field -->
+    <form id="regForm" action="submit.php" method="post" novalidate>
+
+      <!-- Full name -->
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" maxlength="60" placeholder="e.g. Priya Sharma" autocomplete="name">
+      </div>
+
+      <!-- Email and Mobile side by side on wider screens -->
+      <div class="row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="e.g. priya@example.com" autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="phone">Mobile (10 digits)</label>
+          <input type="tel" id="phone" name="phone" maxlength="10" inputmode="numeric" placeholder="e.g. 9876543210" autocomplete="tel">
+        </div>
+      </div>
+
+      <!-- Date of birth and Course side by side on wider screens -->
+      <div class="row">
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob" name="dob">
+        </div>
+
+        <div class="field">
+          <label for="course">Course</label>
+          <select id="course" name="course">
+            <option value="">Choose a course</option>
+            <option value="BCA">BCA</option>
+            <option value="MCA">MCA</option>
+            <option value="B.E. Computer Science">B.E. Computer Science</option>
+            <option value="B.Sc. IT">B.Sc. IT</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Gender (radio buttons — user picks one) -->
+      <fieldset id="genderGroup">
+        <legend>Gender</legend>
+        <div class="options">
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+      </fieldset>
+
+      <!-- Skills (checkboxes — user can pick one or more, sent as an array skills[]) -->
+      <fieldset id="skillsGroup">
+        <legend>Skills</legend>
+        <div class="options">
+          <label><input type="checkbox" name="skills[]" value="HTML/CSS"> HTML/CSS</label>
+          <label><input type="checkbox" name="skills[]" value="JavaScript"> JavaScript</label>
+          <label><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+        </div>
+      </fieldset>
+
+      <!-- Address with plain JavaScript live character counter -->
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" maxlength="200" placeholder="Enter your full address"></textarea>
+        <small id="count" class="char-count">0 / 200</small>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </main>
+
+  <!-- Load jQuery from CDN, then our custom validation script -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
